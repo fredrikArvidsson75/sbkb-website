@@ -239,13 +239,12 @@ button { font: inherit; }
   width: auto;
   height: 56px;
   object-fit: contain;
-  /* Levererad logo: LOGGA_SBKB_VITFRILAGD.png — S-märke + företagsnamn vertikalt */
+  /* Logotyp: S-märke + «SÖDRA BOHUSLÄNS KONSULTBYRÅ» på en rad, 5,5 : 1 (sbkb-logotyp.svg, 2026-12-23) */
 }
 
-/* Vit variant via invertering — fungerar för monokrom svart-på-transparent */
+/* Vit variant: egen fil (sbkb-logotyp-vit.svg), ingen invertering */
 .brand-logo-light {
-  filter: invert(1) brightness(1.05);
-  height: 64px;
+  height: 56px;
 }
 
 .main-nav {
@@ -735,12 +734,19 @@ button { font: inherit; }
    RESPONSIVE — NAV MOBILE
    ============================================================ */
 
-@media (max-width: 640px) {
-  .main-nav { gap: var(--s-4); }
+/* Länkarna göms under 900 px: den breda logotypen (308 px) och menyn (ca 450 px) ryms inte tillsammans på en surfplatta */
+@media (max-width: 900px) {
+  .nav-row { gap: var(--s-3); }
+  .brand { flex: 0 0 auto; }
+  .main-nav { gap: var(--s-4); flex: 0 0 auto; }
   .main-nav a:not(.btn) { display: none; }
-  .main-nav a.btn { padding: 10px 16px; font-size: 10px; }
-  .brand-logo { height: 44px; }
-  .brand-logo-light { height: 52px; }
+  .main-nav a.btn { padding: 10px 12px; font-size: 10px; letter-spacing: 0.08em; }
+}
+
+@media (max-width: 640px) {
+  .brand { min-width: 0; flex: 0 1 auto; }
+  .brand-logo { height: auto; width: 100%; max-width: 200px; }      /* bred logotyp: skalas med bredden så att menyknappen får plats vid 320–375 px */
+  .brand-logo-light { height: auto; width: 100%; max-width: 220px; }
 }
 
 
