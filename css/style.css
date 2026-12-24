@@ -260,6 +260,9 @@ button { font: inherit; }
   position: relative;
   padding-block: var(--s-2);
 }
+.main-nav .nav-github { display: inline-flex; }
+.main-nav .nav-github::after { content: none; }
+
 .main-nav a:not(.btn)::after {
   content: '';
   position: absolute;
@@ -740,6 +743,7 @@ button { font: inherit; }
   .brand { flex: 0 0 auto; }
   .main-nav { gap: var(--s-4); flex: 0 0 auto; }
   .main-nav a:not(.btn) { display: none; }
+  .main-nav a.nav-github { display: inline-flex; }
   .main-nav a.btn { padding: 10px 12px; font-size: 10px; letter-spacing: 0.08em; }
 }
 
