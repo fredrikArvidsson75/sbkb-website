@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OpenElplan – elritningar ovanpå arkitektens plan | SBKB</title>
+  <meta name="description" content="Ett program med öppen källkod för att rita elplaner ovanpå arkitektens underlag. Körs på din egen dator.">
+  <meta name="theme-color" content="#1F3D2E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="icon" href="/assets/sbkb-flikikon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/sbkb-flikikon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/assets/sbkb-flikikon-180.png">
+</head>
+<body>
+
+  <header class="site-header" id="top">
+    <div class="container nav-row">
+      <a href="../" class="brand" aria-label="SBKB — Södra Bohusläns konsultbyrå, hem">
+        <img src="../assets/sbkb-logotyp.svg" alt="SBKB — Södra Bohusläns konsultbyrå" class="brand-logo" width="308" height="56">
+      </a>
+      <nav class="main-nav" aria-label="Huvudmeny">
+        <a href="../">Till sbkb.se</a>
+        <a href="https://github.com/fredrikArvidsson75/openelplan" class="btn btn-outline btn-sm">Hämta på GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="tjanster" aria-labelledby="rubrik">
+      <div class="container">
+        <header class="section-head">
+          <div class="kicker">Öppen källkod · tidig testversion</div>
+          <h1 id="rubrik" class="h1">OpenElplan</h1>
+          <p>Klicka ut uttag, brytare och armaturer på arkitektens plan och få en ritning och förteckningar.
+          Programmet körs på din egen dator och visas i webbläsaren.</p>
+          <p><a href="https://github.com/fredrikArvidsson75/openelplan" class="btn btn-primary">Hämta på GitHub</a></p>
+        </header>
+        <img src="../assets/openelplan.png" alt="OpenElplan med ett påhittat exempelprojekt: planen till vänster, lösa trådar till höger" style="width:100%; height:auto; margin-bottom:var(--s-16);">
+        <div class="card-grid">
+          <article class="card">
+            <div class="card-num" aria-hidden="true">01</div>
+            <h3 class="card-title">Läs in ritningen</h3>
+            <p class="card-text">Arkitektens plan som PDF, DWG eller DXF. PDF är provat.</p>
+          </article>
+          <article class="card">
+            <div class="card-num" aria-hidden="true">02</div>
+            <h3 class="card-title">Placera och gruppera</h3>
+            <p class="card-text">Klicka ut det rummet behöver och fördela det på grupper.</p>
+          </article>
+          <article class="card">
+            <div class="card-num" aria-hidden="true">03</div>
+            <h3 class="card-title">Få handlingarna</h3>
+            <p class="card-text">Ritning som PDF och DXF och en materiallista.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="tjanster" aria-labelledby="innan">
+      <div class="container">
+        <header class="section-head">
+          <div class="kicker">Innan du börjar</div>
+          <h2 id="innan" class="h1">Vad det är, och inte är.</h2>
+          <p>OpenElplan är ett hjälpmedel. Den som projekterar ansvarar för resultatet. Kataloger och värden ur standarder
+          ingår inte, dem fyller du i själv.</p>
+          <p>Vill du att en AI-assistent gör jobbet går det den läser, även ritningen, till företaget bakom assistenten.
+          Kontrollera att du får dela den.</p>
+          <p>Licensen är AGPL-3.0. Ritningarna du gör är dina.</p>
+          <p>Fel och önskemål lämnar du <a href="https://github.com/fredrikArvidsson75/openelplan/issues">på GitHub</a>.</p>
+        </header>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div class="brand brand-footer">
+        <img src="../assets/sbkb-logotyp-vit.svg" alt="SBKB — Södra Bohusläns konsultbyrå" class="brand-logo brand-logo-light" width="308" height="56">
+      </div>
+
+      <div class="footer-meta">
+        <div>sbkb.se · Göteborg</div>
+        <div class="muted">© 2026 Fredrik Arvidsson</div>
+        <div><a href="https://www.facebook.com/profile.php?id=61596788156368" target="_blank" rel="noopener" style="color:inherit; text-decoration:underline;">Facebook</a></div>
+        <div><a href="https://www.linkedin.com/company/s%C3%B6dra-bohusl%C3%A4ns-konsultbyr%C3%A5/" target="_blank" rel="noopener" style="color:inherit; text-decoration:underline;">LinkedIn</a></div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
