@@ -84,6 +84,17 @@
       </div>
     </section>
 
+    <section class="tjanster" aria-labelledby="andringar">
+      <div class="container">
+        <header class="section-head">
+          <div class="kicker">Hämtas direkt från GitHub</div>
+          <h2 id="andringar" class="h1">Senaste ändringarna.</h2>
+        </header>
+        <div id="logg" aria-live="polite"><p>Hämtar …</p></div>
+        <p><a href="https://github.com/fredrikArvidsson75/openelplan/commits/main">Hela historiken på GitHub</a></p>
+      </div>
+    </section>
+
     <section class="tjanster" aria-labelledby="innan">
       <div class="container">
         <header class="section-head">
@@ -113,6 +124,31 @@
       </div>
     </div>
   </footer>
+
+  <script>
+  // Ändringsloggen: de senaste sparade ändringarna i det publika förrådet, en rad var, samlade per dag.
+  (function () {
+    var ruta = document.getElementById('logg');
+    fetch('https://api.github.com/repos/fredrikArvidsson75/openelplan/commits?per_page=15')
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (lista) {
+        ruta.textContent = '';
+        var dag = '', ul;
+        lista.forEach(function (c) {
+          var d = new Date(c.commit.author.date).toLocaleDateString('sv-SE', { day: 'numeric', month: 'long', year: 'numeric' });
+          if (d !== dag) {
+            dag = d;
+            var h = document.createElement('h3'); h.className = 'card-title'; h.textContent = d; h.style.marginTop = '1.5em';
+            ul = document.createElement('ul'); ul.style.paddingLeft = '1.2em';
+            ruta.appendChild(h); ruta.appendChild(ul);
+          }
+          var li = document.createElement('li'); li.textContent = c.commit.message.split('\n')[0];   // bara text, aldrig html
+          li.style.margin = '.4em 0'; ul.appendChild(li);
+        });
+      })
+      .catch(function () { ruta.textContent = 'Kunde inte hämta ändringarna just nu.'; });
+  })();
+  </script>
 
 </body>
 </html>
