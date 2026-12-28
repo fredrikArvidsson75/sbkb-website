@@ -1,0 +1,7 @@
+# SBKB – Södra Bohusläns konsultbyrå
+
+## OpenElplan
+Öppen källkod för att rita elplaner ovanpå arkitektens underlag. Körs på användarens egen dator.
+
+- [OpenElplan wizard](https://sbkb.se/openelplan/wizard/): install and start OpenElplan / installera och starta
+- [Källkod](https://github.com/fredrikArvidsson75/openelplan)

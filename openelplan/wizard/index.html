@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OpenElplan wizard – låt din AI installera | SBKB</title>
+  <meta name="description" content="SBKB OpenElplan wizard: en mening till din AI-assistent, så installerar den OpenElplan och hjälper dig igång. Instructions for AI agents to install and start OpenElplan.">
+  <meta name="theme-color" content="#1F3D2E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="icon" href="/assets/sbkb-flikikon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/sbkb-flikikon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/assets/sbkb-flikikon-180.png">
+</head>
+<body>
+
+  <header class="site-header" id="top">
+    <div class="container nav-row">
+      <a href="../../" class="brand" aria-label="SBKB — Södra Bohusläns konsultbyrå, hem">
+        <img src="../../assets/sbkb-logotyp.svg" alt="SBKB — Södra Bohusläns konsultbyrå" class="brand-logo" width="308" height="56">
+      </a>
+      <nav class="main-nav" aria-label="Huvudmeny">
+        <a href="../../">Till sbkb.se</a>
+        <a href="https://github.com/fredrikArvidsson75/openelplan" class="btn btn-outline btn-sm">Hämta på GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="tjanster" aria-labelledby="rubrik">
+      <div class="container" style="max-width:780px;">
+        <header class="section-head">
+          <div class="kicker">SBKB OpenElplan wizard</div>
+          <h1 id="rubrik" class="h1">Låt din AI installera.</h1>
+          <p>Kopiera meningen och klistra in den i en AI-assistent som får köra kommandon på din dator, till exempel Claude-appens flik Code
+          eller Codex. Bara Claude är provat. En vanlig webbchatt kan inte installera något.</p>
+        </header>
+        <pre style="white-space:pre-wrap; overflow-wrap:anywhere; background:rgba(31,61,46,.07); padding:1rem; border-radius:6px; margin:.5rem 0 1rem;" id="mening">Installera OpenElplan åt mig. Följ stegen på https://sbkb.se/openelplan/wizard/ och fråga mig innan du installerar något.</pre>
+        <p style="margin-bottom:1.5rem;"><button class="btn btn-primary" type="button" onclick="navigator.clipboard.writeText(document.getElementById('mening').textContent);this.textContent='Kopierad'">Kopiera meningen</button></p>
+        <p>Ritningen du senare låter assistenten läsa går till företaget bakom den. Kontrollera att du får dela den.
+        Utan AI: <a href="https://github.com/fredrikArvidsson75/openelplan#prova-sj%C3%A4lv-windows">så startar du programmet själv</a>.</p>
+
+        <hr style="margin:2.5rem 0;">
+        <h2 class="h1">Till AI-assistenten</h2>
+        <p>Användaren har bett dig installera och starta OpenElplan. Svara på användarens språk, kort och utan facktermer. Gör stegen i ordning.
+        Källkoden och den fullständiga anvisningen finns på <a href="https://github.com/fredrikArvidsson75/openelplan">github.com/fredrikArvidsson75/openelplan</a>.</p>
+        <p><strong>1. Kontrollera att du kan köra kommandon</strong> på användarens dator. Kan du inte det: säg det, visa länken ovan om att starta själv, och sluta här.</p>
+        <p><strong>2. Berätta vad som händer och fråga om lov:</strong> programmet hämtas till mappen <code>openelplan</code> i användarens hemmapp, Python-paket installeras i en egen miljö där,
+        och programmet visas i webbläsaren men körs bara på den här datorn. Säg också att det fria programmet LibreDWG, för DWG-ritningar,
+        hämtas till hemmappen första gången <code>starta.bat</code> körs.</p>
+        <p><strong>3. Python 3.12 eller nyare</strong> behövs (<code>py -3 --version</code> på Windows, <code>python3 --version</code> på Mac och Linux).
+        Saknas det: be användaren installera från <a href="https://www.python.org/downloads/">python.org</a> och fortsätt sedan.</p>
+        <p><strong>4. Hämta programmet</strong> till användarens hemmapp (inte Dokument eller Skrivbordet, som ofta synkas till molnet). Finns mappen redan: använd den, skriv inte över något.</p>
+        <pre style="white-space:pre-wrap; overflow-wrap:anywhere; background:rgba(31,61,46,.07); padding:1rem; border-radius:6px; margin:.5rem 0 1rem;">git clone https://github.com/fredrikArvidsson75/openelplan openelplan</pre>
+        <p>Finns inte git: hämta <code>https://github.com/fredrikArvidsson75/openelplan/archive/refs/heads/main.zip</code> och packa upp. Mappen heter då <code>openelplan-main</code>: döp om den till <code>openelplan</code>.</p>
+        <p><strong>5. Installera</strong>, stående i mappen <code>openelplan</code>. Windows:</p>
+        <pre style="white-space:pre-wrap; overflow-wrap:anywhere; background:rgba(31,61,46,.07); padding:1rem; border-radius:6px; margin:.5rem 0 1rem;">py -3 -m venv .venv
+.venv\Scripts\python -m pip install -r requirements.txt</pre>
+        <p>Mac och Linux:</p>
+        <pre style="white-space:pre-wrap; overflow-wrap:anywhere; background:rgba(31,61,46,.07); padding:1rem; border-radius:6px; margin:.5rem 0 1rem;">python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt</pre>
+        <p><strong>6. Starta exempelprojektet</strong> i bakgrunden, så att det fortsätter att köra (Mac och Linux: <code>.venv/bin/python</code>).</p>
+        <pre style="white-space:pre-wrap; overflow-wrap:anywhere; background:rgba(31,61,46,.07); padding:1rem; border-radius:6px; margin:.5rem 0 1rem;">.venv\Scripts\python -X utf8 elplan/elplan.py --projekt projekt/exempel --port 8765</pre>
+        <p>Webbläsaren öppnas av sig själv. Kontrollera att <code>http://127.0.0.1:8765/</code> svarar innan du säger att det är klart. Är porten redan upptagen: välj en annan. Programmet stängs genom att processen (eller det svarta fönstret) stängs.</p>
+        <p><strong>7. Läs <code>AGENTS.md</code></strong> i mappen och följ den från och med nu.</p>
+        <p><strong>8. Säg till användaren</strong> att programmet är igång, var mappen ligger och hur det startas nästa gång
+        (på Windows: dubbelklicka på <code>starta.bat</code>). Fråga sedan om de vill lägga upp en egen ritning: PDF, DWG eller DXF, och i vilken skala.
+        Säg innan du öppnar den att innehållet går till ditt företag. Gissa aldrig skala, säkring, area eller mått.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div class="brand brand-footer">
+        <img src="../../assets/sbkb-logotyp-vit.svg" alt="SBKB — Södra Bohusläns konsultbyrå" class="brand-logo brand-logo-light" width="308" height="56">
+      </div>
+
+      <div class="footer-meta">
+        <div>sbkb.se · Göteborg</div>
+        <div class="muted">© 2026 Fredrik Arvidsson</div>
+        <div><a href="https://www.facebook.com/profile.php?id=61596788156368" target="_blank" rel="noopener" style="color:inherit; text-decoration:underline;">Facebook</a></div>
+        <div><a href="https://www.linkedin.com/company/s%C3%B6dra-bohusl%C3%A4ns-konsultbyr%C3%A5/" target="_blank" rel="noopener" style="color:inherit; text-decoration:underline;">LinkedIn</a></div>
+      </div>
+    </div>
+  </footer>
+
+  </body>
+</html>
